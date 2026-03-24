@@ -1,0 +1,50 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cf-ai-research-assistant",
+	"main": "src/server.ts",
+	"compatibility_date": "2026-03-02",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"ai": {
+		"binding": "AI",
+		"remote": true
+	},
+	"assets": {
+		"directory": "./public",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/agents/*",
+			"/oauth/*"
+		]
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "ChatAgent",
+				"name": "ChatAgent"
+			}
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES_KV",
+			"id": "e39240cfc94541468671f744f54075b6"
+		}
+	],
+	"workflows": [
+		{
+			"name": "research-workflow",
+			"binding": "RESEARCH_WORKFLOW",
+			"class_name": "ResearchWorkflow"
+		}
+	],
+	"migrations": [
+		{
+			"new_sqlite_classes": [
+				"ChatAgent"
+			],
+			"tag": "v1"
+		}
+	]
+}
